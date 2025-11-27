@@ -1,0 +1,102 @@
+/* prosemirror-menu.css — ensure icons render inside the toolbar and are visible on dark themes */
+
+/* Toolbar container */
+.ProseMirror-menubar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background: #0f1720;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px 8px 0 0;
+  box-sizing: border-box;
+  z-index: 2;              /* keep menu above editor content */
+  position: relative;
+}
+
+/* Never hide icon containers; we will inject SVGs when empty */
+.ProseMirror-menubar > * {
+  display: inline-flex;
+}
+
+/* Menu item styling */
+.ProseMirror-menuitem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: transparent;
+  color: rgba(255,255,255,0.92);
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;      /* keep child icon inside */
+}
+
+/* Make sure the icon container sits inline and centered */
+.ProseMirror-menuitem .ProseMirror-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+  vertical-align: middle;
+  position: relative;
+  color: currentColor;
+}
+
+/* SVG inside icon inherits color */
+.ProseMirror-icon svg,
+.ProseMirror-icon path {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Hide empty placeholders only if truly empty — but we keep icons visible */
+.ProseMirror-menubar > *:empty {
+  min-width: 8px;
+  min-height: 8px;
+}
+
+/* Hover / active states */
+.ProseMirror-menuitem:hover {
+  background: rgba(255,255,255,0.03);
+  transform: translateY(-1px);
+}
+.ProseMirror-menuitem.active,
+.ProseMirror-menuitem[aria-pressed="true"],
+.ProseMirror-menuitem[aria-checked="true"] {
+  background: rgba(106, 153, 255, 0.14);
+  border-color: rgba(106, 153, 255, 0.6);
+  color: #dff0ff;
+}
+
+/* Focus style */
+.ProseMirror-menuitem:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106,153,255,0.12);
+}
+
+/* Editor body styling for a single polished card */
+.ProseMirror {
+  background: #15202a;
+  color: #e6eef6;
+  min-height: 300px;
+  padding: 16px;
+  border-radius: 0 0 8px 8px;
+  outline: none;
+  caret-color: #cfe8ff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Ensure toolbar and editor are visually stacked (menu above editor) */
+.ProseMirror-menubar + .ProseMirror {
+  margin-top: 0;
+}
